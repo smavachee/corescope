@@ -7,6 +7,7 @@ _Effective: on publication in the Chrome Web Store · Applies to the CoreScope C
 ## What CoreScope accesses
 - **Your SAP systems** – only the non-production systems (DEV, QAS, PRE) you add in Settings, using your own logged-on SAP session and authorizations. Requests are read-only: ADT GET and Data Preview SELECT. Production systems are blocked.
 - **Data shown to you** – ABAP source code, repository and dictionary information, and technical header and status records (for example IDoc status, queue entries, job runs) that you open in CoreScope.
+- **SAP user IDs** – technical results can show the SAP user ID that last changed an object or scheduled a job. User names are masked by default; nothing is stored outside your browser.
 - **Clipboard** – only when you click "Check clipboard", to analyse code or a dump you copied.
 
 ## Where data is stored
