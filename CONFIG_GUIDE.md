@@ -1,4 +1,4 @@
-# CoreScope v1.0.0 – Configuration Guide
+# CoreScope v1.0.1 – Configuration Guide
 
 One-time setup, about 10 minutes. Steps 1–5 are for everyone; steps 6–8 tune CoreScope for your team. After that, every tool is self-explanatory.
 
@@ -58,7 +58,7 @@ The T000 production-client check runs on first contact and can never be overridd
 3. Type a program, class or function module – ②.
 4. Click **Read from &lt;SID&gt;** – ③; the fact sheet appears below.
 
-Every tool works the same way: pick an object, read it from SAP, review.
+Every tool works the same way: pick an object, read it from SAP, review. Not sure of the exact name? Type a pattern such as `Z*SALES*` or `ZSD_*` and pick from the list.
 
 ![Program X-ray in the side panel](images/config/05_xray_sidepanel.png)
 

@@ -13,7 +13,12 @@ Google Chrome extension · non-production SAP systems only (DEV / QAS / PRE) · 
 
 ---
 
-## What's new in v1.0.0
+## What's new in v1.0.1
+
+- **Wildcard search** in every object field – type `Z*SALES*` or `ZSD_*` and pick the program, class, function module, CDS view, transaction or table from the list. One hit opens directly; an unknown exact name offers "Did you mean" matches.
+- No new permissions; guardrails, principles and data handling are unchanged.
+
+## Included since v1.0.0
 
 - First public release on the Chrome Web Store.
 - Five pillars on one screen: **Discover · Build · Optimize · Operate · Support**.
@@ -91,12 +96,12 @@ Live system metadata is read directly from your SAP session. Tool-generated code
 
 **Browser permissions:** `storage`, `scripting`, `sidePanel`, `clipboardRead`; host access is optional and requested only for each SAP host you add (and for your AI endpoint, if you enable the AI Plugin).
 
-## Known limitations in v1.0.0
+## Known limitations in v1.0
 
 Please check this list before logging an issue – these are known v1 scope boundaries:
 
 - **Browser:** Google Chrome 116 or later only. Microsoft Edge, Brave and other Chromium browsers are planned for upcoming releases.
-- **Systems:** SAP S/4HANA with the ABAP Development Tools (ADT) services active (SICF `/sap/bc/adt`). Built for SAP S/4HANA 2022 (ABAP 7.57); other releases may work with rule results that differ. SAP BTP ABAP environment and SAP ECC are not supported in v1.0.0.
+- **Systems:** SAP S/4HANA with the ABAP Development Tools (ADT) services active (SICF `/sap/bc/adt`). Built for SAP S/4HANA 2022 (ABAP 7.57); other releases may work with rule results that differ. SAP BTP ABAP environment and SAP ECC are not supported in v1.0.
 - **Production:** always blocked by design (see above) – this is not a bug.
 - **Read-only:** CoreScope shows and explains; reprocessing, restarts and changes are done in SAP via the links it offers.
 - **Accuracy:** generated code and recommendations are rule-based approximations (see above).
@@ -113,7 +118,8 @@ Please check this list before logging an issue – these are known v1 scope boun
 
 | Version | Date | Notes |
 |---|---|---|
-| **v1.0.0** | 2026-12 | Initial release – Google Chrome, non-production DEV / QAS / PRE, five pillars, optional AI Plugin |
+| **v1.0.1** | 2026-12 | Wildcard search (`Z*SALES*`) in every object field |
+| v1.0.0 | 2026-12 | Initial release – Google Chrome, non-production DEV / QAS / PRE, five pillars, optional AI Plugin |
 
 ---
 
