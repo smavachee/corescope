@@ -4,7 +4,7 @@
 Google Chrome extension · non-production SAP systems only (DEV / QAS / PRE) · free, proprietary (closed-source)</p>
 
 <p align="center">
-<a href="https://chromewebstore.google.com/detail/STORE-ITEM-ID">Chrome Web Store</a> ·
+<a href="https://chromewebstore.google.com/detail/dppgfplhfagjljkggcfjgoaccefncgpj">Chrome Web Store</a> ·
 <a href="CONFIG_GUIDE.md">Configuration guide</a> ·
 <a href="PRIVACY.md">Privacy</a> ·
 <a href="TERMS.md">Terms of use</a> ·
@@ -77,7 +77,7 @@ Live system metadata is read directly from your SAP session. Tool-generated code
 
 ## Install
 
-1. Install **CoreScope** from the [Chrome Web Store](https://chromewebstore.google.com/detail/STORE-ITEM-ID).
+1. Install **CoreScope** from the [Chrome Web Store](https://chromewebstore.google.com/detail/dppgfplhfagjljkggcfjgoaccefncgpj).
 2. Follow the one-time [configuration guide](CONFIG_GUIDE.md): add your DEV, QAS or PRE system, allow access to that host, run the connection test.
 3. Not connected yet? The built-in **demo system** shows every view with sample data.
 
