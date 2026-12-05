@@ -1,6 +1,6 @@
-# CoreScope v1.0.1 – Configuration Guide
+# CoreScope v1.0.2 – Configuration Guide
 
-One-time setup, about 10 minutes. Steps 1–5 are for everyone; steps 6–8 tune CoreScope for your team. After that, every tool is self-explanatory.
+One-time setup, about 10 minutes. Steps 1–5 are for everyone; steps 6–10 tune CoreScope for your team. After that, every tool is self-explanatory.
 
 ## What you need
 - **Google Chrome 116 or later** (Edge, Brave and other Chromium browsers are planned for upcoming releases)
@@ -63,7 +63,7 @@ Every tool works the same way: pick an object, read it from SAP, review. Not sur
 ![Program X-ray in the side panel](images/config/05_xray_sidepanel.png)
 
 ## Step 6 – Set your team rules
-1. Settings → **Code check & team rules** → pick your **ABAP release** – ①.
+1. Settings → **Advanced** → **Code check & team rules** → pick your **ABAP release** – ①.
 2. Keep **Modern syntax in rewrites** – ② ticked on 7.40 or higher.
 3. Enter **Hardcoded values to flag** – ③, e.g. your company codes and plants.
 4. Adjust **Forbidden statements** – ④ and the limits – ⑤, then **Save settings**.
@@ -89,16 +89,49 @@ Out of the box CoreScope runs standalone with local, rule-based checks. The AI P
 
 ![AI Plugin settings](images/config/07_ai_plugin.png)
 
-Once enabled, reference patterns in the Script Library, RAP & CDS and Function Library show **✨ Review with the AI Plugin**, and the Code Assistant offers **also ask the AI Plugin**.
+Once enabled, reference patterns in the Library show **✨ Review with the AI Plugin**, and the **Ask CoreScope** tab of Code Check offers **also ask the AI Plugin**.
 
 ## Step 8 – Share settings with the team
-1. Settings → **Share with the team** → **Export team rules, library, parameter tags** – ①.
+1. Settings → **Advanced** → **Share with the team** → **Export team rules, library, parameter tags** – ①.
 2. Colleagues load the file with **Choose File** – ②.
 3. Click **Save settings** – ③.
 
 The file holds no system data and no credentials.
 
 ![Share with the team](images/config/08_share.png)
+
+## Step 9 – Role profile and guardrails (new in v1.0.2)
+1. Settings → **Role profile**: pick **Developer**, **Support** or **Architect** to show only the menu entries your role needs, or **Everything**. The menu shows "show all" while a profile is active.
+2. Settings → **Privacy & guardrails** → **Blocked data sources**: the default list keeps HR, bank, payment and credential tables out of every Data Preview read. Add your own sensitive tables (comma separated, `*` as wildcard).
+3. **Show result rows in the SQL console by default** is off: the console shows counts and timing, rows appear only when you click **Show rows**.
+4. The **Request log** below lists every call CoreScope sent – export it as CSV for an audit or clear it.
+
+![Role profile](images/config/10_role_profile.png)
+
+![Privacy and guardrails](images/config/12_guardrails.png)
+
+## Step 10 – Released-API data and usage data (optional, new in v1.0.2)
+1. Settings → **Advanced** → **Released-API data (SAP)**: pick your release (PCE files for S/4HANA on-premise / private cloud) and click **Download from SAP's repository**, or **Import file…** if you downloaded it yourself. Clean core and the Z transaction map then show SAP's release state and successors.
+2. For usage-based scoping in **Code Check → Package**, click **Read from system** (SUSG / SCMON tables) or export usage data in transaction SUSG and use **Import CSV**.
+
+## Step 11 – Email recipients and quality gate (optional, new in v1.0.2)
+1. Settings → **Email recipients**: enter the address of each team (several addresses separated by `;`), an optional Cc (for example the architect) and which draft the team is the default for – ticket replies, interface failures, batch job failures or rework requests. Click **Save settings**.
+2. Settings → **Advanced** → **Quality gate**: the limits behind **Send for rework / Approval email** in Code Check – max. errors, warnings and S/4HANA readiness findings, min. clean core and SQL score, max. hotspots.
+3. No mail account or sign-in is needed. **Open in mail app** uses the default mail program of the PC (Windows: Settings → Apps → Default apps → Email, for example Outlook). **Outlook draft (.eml)** downloads a ready message with the attachments – open it and Outlook shows it as a new draft. If your browser asks where to save downloads, allow automatic downloads for CoreScope.
+4. Long texts: a mail link holds about 2,000 characters. When a draft is longer, CoreScope shortens the link text and puts the full text on the clipboard – or use **Outlook draft**, which has no limit.
+
+![Email recipients](images/config/11_email_recipients.png)
+
+![Quality gate](images/config/13_quality_gate.png)
+
+## Checks to run once per landscape (v1.0.2)
+| Feature | Needs | If it fails |
+|---|---|---|
+| Transport pre-check | Data Preview on E070, E07T, E071 | Check single objects in Object mode |
+| Z transaction map – screens | Data Preview on D020S, D020T | The map shows everything except the screen list |
+| Usage-based scoping | Data Preview on SUSG / SCMON tables | Import a CSV export instead |
+| Recent dumps | ADT runtime dumps feed (ST22 display authorization) | Paste the dump text into Explain |
+| ATC results | ADT ATC results feed | Use ATC in ADT |
 
 ## About, principles and terms
 Settings → **About** (or popup → **About**) shows the 4 core principles – Read-Only, Your Existing Authorizations, Strict Zero-Data Policy, Complements Standard SAP – with the accuracy note, supported browser, terms, trademark notice and links to this guide, the privacy policy and the issue tracker.
@@ -112,6 +145,7 @@ Settings → **About** (or popup → **About**) shows the 4 core principles – 
 - [ ] Program X-ray reads an object from your system
 - [ ] Team rules saved (and shared, if used)
 - [ ] AI Plugin tested (only if your organization permits)
+- [ ] Role profile picked and blocked data sources reviewed
 
 ## Quick fixes
 | Problem | Fix |
