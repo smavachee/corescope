@@ -18,7 +18,7 @@ Nothing is installed in SAP. To try CoreScope first, the built-in **Demo system*
 
 ## Step 1 – Add CoreScope from the Chrome Web Store
 1. Open [chromewebstore.google.com](https://chromewebstore.google.com) and search **CoreScope ABAP** – ①.
-2. Open **CoreScope – Developer Tools for ABAP and SAP S/4HANA®** – ②.
+2. Open **CoreScope – Developer Tools for ABAP and SAP S/4HANA** – ②.
 3. Click **Add to Chrome** – ③, then **Add extension**.
 
 ![Chrome Web Store](images/config/01_store.png)

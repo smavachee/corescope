@@ -44,6 +44,7 @@ A simpler CoreScope: **4 pillars and 12 menu entries** instead of 5 pillars and 
 - **Popup**: uses the same quick-entry router as the Overview.
 - **Settings** order: Systems, AI Plugin, Role profile, Privacy & guardrails, Advanced (team rules, thresholds, released-API data, share with the team), About.
 - Manifest: version 1.0.2, description updated, `unlimitedStorage` added (room for the optional released-API list).
+- **Name**: "CoreScope – Developer Tools for ABAP and SAP S/4HANA" – the ® after S/4HANA is dropped from the extension and store name, and the header and popup tagline now use the same name; the SAP trademark notice stays.
 
 ### Removed
 - **Table Data Loader** – it generated a Z upload program that writes to tables, which contradicts "Read-Only" and "nothing installed in SAP". Use the S/4HANA Migration Cockpit for data loads. (Available in v1.0.1 if ever needed.)

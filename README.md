@@ -1,4 +1,4 @@
-<p align="center"><img src="images/brand/logo.png" width="560" alt="CoreScope – Developer Tools for ABAP and SAP S/4HANA®"></p>
+<p align="center"><img src="images/brand/logo.png" width="560" alt="CoreScope – Developer Tools for ABAP and SAP S/4HANA"></p>
 
 <p align="center"><b>One read-only screen with the technical context an ABAP developer actually needs – instead of six T-codes.</b><br>
 Google Chrome extension · non-production SAP systems only (DEV / QAS / PRE) · free, proprietary (closed-source)</p>
