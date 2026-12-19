@@ -1,7 +1,7 @@
 <p align="center"><img src="images/brand/logo.png" width="560" alt="CoreScope – Developer Tools for ABAP and SAP S/4HANA"></p>
 
 <p align="center"><b>One read-only screen with the technical context an ABAP developer actually needs – instead of six T-codes.</b><br>
-Google Chrome extension · non-production SAP systems only (DEV / QAS / PRE) · free, proprietary (closed-source)</p>
+Chrome extension for Google Chrome, Microsoft Edge, Brave and other Chromium browsers · non-production SAP systems only (DEV / QAS / PRE) · free, proprietary (closed-source)</p>
 
 <p align="center">
 <a href="https://chromewebstore.google.com/detail/dppgfplhfagjljkggcfjgoaccefncgpj">Chrome Web Store</a> ·
@@ -13,22 +13,25 @@ Google Chrome extension · non-production SAP systems only (DEV / QAS / PRE) · 
 
 ---
 
-## What's new in v1.0.2
+## What's new in v1.0.3
 
-A simpler CoreScope that does more: **4 pillars and 12 menu entries** instead of 5 and 22, with no loss of real capability, plus S/4HANA readiness inside Code Check.
+Fewer clicks into SAP, security and privacy checks, and a release check before transports move – still read-only, still 12 menu entries, no new browser permissions.
 
-- **S/4HANA readiness** in Code Check – rules for MATNR 40, amount field length, Business Partner / CVI, MATDOC, ACDOCA, pricing (KONV), SD status tables, credit management, output, sort order and obsolete transactions, each tagged with its simplification item and SAP Note.
-- **Three inputs for Code Check** – one object, whole **packages** (top 10 blockers, auto-fix share, effort, usage-based scoping from SCMON / SUSG) or a **transport request** (read-only pre-check with the findings the change introduced).
-- **Fix tiers** on every finding (Deterministic, AI high confidence, Manual), a **before / after bundle** (ZIP) and **Copy for coding agent** (Markdown or JSON).
-- **Change check** in Version Compare and the transport pre-check – only the findings a change added, to accept or reject AI-written code quickly.
-- **Z transaction map** in Program X-ray, a **static dead-code finder** in Hotspots and **Recent dumps** in Explain.
-- **SAP's released-API list** (Cloudification Repository) behind the Clean core tab – optional, loaded on request.
-- **Guardrails you can see** – blocked data sources (HR, bank, credentials) and a local request log; **role profiles** for Developer, Support and Architect.
-- **One Explain box** for dumps, SU53 and activation errors; **one Library** for patterns, RAP & CDS, functions and BAPIs; **Ask CoreScope** as a tab of Code Check, with full-width answers for the object you are looking at.
-- **Recent and pinned objects** on the Overview; one quick-entry router shared by the Overview, the popup and the side panel.
-- **Email drafts** – Draft ticket reply (Explain), Report failures (Interface Monitor, Batch Jobs) and Send for rework / Approval email (Code Check, with a configurable quality gate and the review report attached). CoreScope never sends mail itself: the draft opens in your mail app or as an Outlook draft with the attachments.
-- **Release quality pass** – WCAG contrast and labels on every screen in light and dark mode (automated axe check: 0 issues), drag & drop of dumps, code and files, a tool finder that knows T-codes (ST22, SM37, WE02 …), and a faster package scan.
-- **Removed:** Table Data Loader (it generated a program that writes to tables) and the hidden Message Finder screen (the Code Scanner preset does the same).
+- **Open in SAP, in one tab** – Show line opens the object in SE38 / SE24 / SE37 display and copies the line (Ctrl+F, paste, Enter). Every SAP link reuses one browser tab. Tables on the line open in SE11, function modules in SE37.
+- **Security rules X04–X10** – possible SQL injection, function modules that change data without AUTHORITY-CHECK, file paths, hard-coded user names, CALL TRANSACTION without authority check, generated code and cross-client access – plus a **security row in the quality gate**.
+- **Privacy check** – passwords, API keys, IBANs, email addresses and personnel numbers are found before anything goes to the AI Plugin, an email draft or a coding agent. Mask and continue, continue as is, or cancel.
+- **Before you release** (Transport mode) – overwrite and overtake warning from other requests, risk rank H / M / L with reasons, a test scope per object, and an **agent output check** for AI-written code.
+- **Inventory** (Code Check, was Package mode) – name ranges and namespaces, A–D clean core levels, snapshots and compare, **suggested keep / retire** from usage data, an **executive PDF**, a **CDS check** for CDS views and behavior definitions (separate group) and a **SEGW project scan (Beta)** for OData V2 services.
+- **Released APIs card** and **"Why this level?"** in the Clean core tab; **SARIF export** for CI.
+- **Version Compare** for a whole transport or package, with **Logic changes only**.
+- **Documentation** lists outbound HTTP / REST and RFC destinations, with an optional Used by section.
+- **SQL score** now counts the worst statement (an object with a serious statement scores at most 69).
+- **Interface monitors** read only X\*, Y\*, Z\* queues by default; search and status chips everywhere; fixes for Data Preview HTTP 400.
+- **Calmer look** – softer dark mode, more whitespace, made for 14-inch laptops. **Edge, Brave and other Chromium browsers** are supported.
+
+## Earlier: v1.0.2
+
+4 pillars and 12 menu entries; S/4HANA readiness, package scan and transport pre-check in Code Check; Ask CoreScope; approval emails with a quality gate; guardrails and role profiles. Details in the [CHANGELOG](CHANGELOG.md).
 
 ## Included since v1.0.0
 
@@ -78,6 +81,12 @@ Every tool is self-explanatory – there is no manual per feature, only a one-ti
 | ![Transport pre-check](images/features/12_transport.png) | ![Approval email](images/features/10_approval_email.png) |
 | **Interface Monitor** | **Batch Jobs** |
 | ![Interface Monitor](images/features/4_monitor.png) | ![Batch Jobs](images/features/5_jobs.png) |
+| **Open in SAP – one tab, line copied** | **Before you release** |
+| ![Open in SAP](images/features/16_open_in_sap.png) | ![Before you release](images/features/13_before_you_release.png) |
+| **Inventory** | **CDS check** |
+| ![Inventory](images/features/14_inventory.png) | ![CDS check](images/features/15_cds_check.png) |
+| **Version Compare for a package** | |
+| ![Version Compare](images/features/17_version_compare.png) | |
 | **Explain** | **Library** |
 | ![Explain](images/features/11_explain.png) | ![Library](images/features/6_library.png) |
 
@@ -112,7 +121,9 @@ Live system metadata is read directly from your SAP session. Tool-generated code
 | IDocs | EDIDC, EDIDS, TEDS2, EDIFCT – no segment data |
 | Queues, tRFC, proxies | TRFCQOUT, TRFCQIN, ARFCSSTATE, SXMSPMAST – header and status only, no payload |
 | Batch jobs | TBTCO, TBTCP |
-| Transport pre-check | E070, E07T, E071 – request header, text and object list |
+| Transport pre-check, release risk | E070, E07T, E071 – request header, text and object list; the same objects in other requests (overwrite / overtake warning) |
+| Agent output check | TADIR – do the referenced Z objects exist |
+| Documentation › Used by (optional) | where-used index (CROSS / WBCROSSGT) – own objects only |
 | Z transaction map | TSTC, TSTCT, TSTCP, D020S, D020T – transaction, program and screens |
 | Usage-based scoping (optional) | SUSG / SCMON usage tables, or a CSV you export |
 | Recent dumps, ATC results | `GET /sap/bc/adt/runtime/dumps`, `GET /sap/bc/adt/atc/results` – read only |
@@ -129,7 +140,7 @@ Live system metadata is read directly from your SAP session. Tool-generated code
 
 Please check this list before logging an issue – these are known v1 scope boundaries:
 
-- **Browser:** Google Chrome 116 or later only. Microsoft Edge, Brave and other Chromium browsers are planned for upcoming releases.
+- **Browser:** Google Chrome 116 or later, Microsoft Edge, Brave and other Chromium browsers (install from the Chrome Web Store; in Edge allow extensions from other stores). Where a browser has no side panel, CoreScope opens in a tab.
 - **Systems:** SAP S/4HANA with the ABAP Development Tools (ADT) services active (SICF `/sap/bc/adt`). Built for SAP S/4HANA 2022 (ABAP 7.57); other releases may work with rule results that differ. SAP BTP ABAP environment and SAP ECC are not supported in v1.0.
 - **Production:** always blocked by design (see above) – this is not a bug.
 - **Read-only:** CoreScope shows and explains; reprocessing, restarts and changes are done in SAP via the links it offers.
@@ -137,7 +148,7 @@ Please check this list before logging an issue – these are known v1 scope boun
 - **Authorizations:** views that need a table you are not allowed to read stay empty or show a hint.
 - **Relay transport:** if the browser cannot use your SAP session directly, CoreScope needs one open tab of the SAP host.
 - **Language:** user interface in English.
-- **To verify per landscape (v1.0.2):** reading E070 / E071 (transport pre-check), D020S (screens), SUSG / SCMON (usage) through Data Preview, the ADT dumps feed and the ATC results feed with normal developer roles. Each feature says so on screen and falls back (object mode, CSV import, paste box, ATC in ADT) when your role cannot read them.
+- **To verify per landscape (v1.0.3):** the SE11 start fields of the Open in SAP table link, the E070 / E071 join for the overwrite warning, TADIR and the where-used index through Data Preview, and the SEGW naming rule (Beta). Earlier items:  reading E070 / E071 (transport pre-check), D020S (screens), SUSG / SCMON (usage) through Data Preview, the ADT dumps feed and the ATC results feed with normal developer roles. Each feature says so on screen and falls back (object mode, CSV import, paste box, ATC in ADT) when your role cannot read them.
 - **Readiness rules** cover the most common simplification items in custom code; the official result stays SAP's Custom Code Migration app / ATC with the S/4HANA readiness checks.
 
 ## Support & feedback
@@ -149,7 +160,8 @@ Please check this list before logging an issue – these are known v1 scope boun
 
 | Version | Date | Notes |
 |---|---|---|
-| **v1.0.2** | 2026-12 | 4 pillars / 12 entries; S/4HANA readiness, package scan and transport pre-check in Code Check; fix tiers, coding-agent hand-off, change check; Z transaction map, dead-code finder, recent dumps; released-API list; blocked data sources, request log, role profiles; Table Data Loader removed – see [CHANGELOG](CHANGELOG.md) |
+| **v1.0.3** | 2026-12 | Open in SAP in one tab with the line copied; security rules X04–X10 and a security gate; privacy check; release risk, test scope and agent output check; Inventory with CDS check, SEGW scan (Beta), keep / retire and executive PDF; Version Compare by transport or package; SQL score fix; Edge and Brave support – see [CHANGELOG](CHANGELOG.md) |
+| v1.0.2 | 2026-12 | 4 pillars / 12 entries; S/4HANA readiness, package scan and transport pre-check in Code Check; fix tiers, coding-agent hand-off, change check; Z transaction map, dead-code finder, recent dumps; released-API list; blocked data sources, request log, role profiles; Table Data Loader removed – see [CHANGELOG](CHANGELOG.md) |
 | v1.0.1 | 2026-12 | Wildcard search (`Z*SALES*`) in every object field |
 | v1.0.0 | 2026-12 | Initial release – Google Chrome, non-production DEV / QAS / PRE, five pillars, optional AI Plugin |
 

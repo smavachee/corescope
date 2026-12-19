@@ -7,7 +7,8 @@ _Effective: on publication in the Chrome Web Store · Applies to the CoreScope C
 ## What CoreScope accesses
 - **Your SAP systems** – only the non-production systems (DEV, QAS, PRE) you add in Settings, using your own logged-on SAP session and authorizations. Requests are read-only: ADT GET and Data Preview SELECT. Production systems are blocked.
 - **Data shown to you** – ABAP source code, repository and dictionary information, and technical header and status records (for example IDoc status, queue entries, job runs) that you open in CoreScope.
-- **Clipboard** – only when you click "Check clipboard", or "Explain" with an empty box, to analyse code or a dump you copied.
+- **Clipboard** – read only when you click "Check clipboard", or "Explain" with an empty box, to analyse code or a dump you copied. Written only when you click a copy button or Open in SAP (the source line, so you can find it in SAP with Ctrl+F).
+- **Browser tabs** – Open in SAP and the other SAP links open your SAP system in one browser tab and reuse it. CoreScope remembers only that tab's number for the browser session; it does not read your other tabs.
 - **SAP's released-API list (optional)** – only if you click "Download from SAP's repository" in Settings: one GET request to `raw.githubusercontent.com` for a public file. No information about you or your systems is sent.
 
 ## Where data is stored
@@ -18,7 +19,7 @@ _Effective: on publication in the Chrome Web Store · Applies to the CoreScope C
 - Nothing is sent to the developer of CoreScope or to any third party. There is no analytics, telemetry, advertising or tracking.
 
 ## Optional AI Plugin
-The AI Plugin is **disabled by default** and should be enabled only if your organization permits it. If you enable it and enter your own provider details (OpenAI-compatible including SAP AI Core proxies, Azure OpenAI or Anthropic), CoreScope sends **only what you explicitly submit** – your question and the code snippet you are asking about, together with CoreScope's own findings on that snippet – **directly to that provider**, under that provider's terms. CoreScope never sends SAP table data to an AI provider. Before the first request in a session it asks for your consent and shows the endpoint. Your API key is stored only in your browser.
+The AI Plugin is **disabled by default** and should be enabled only if your organization permits it. If you enable it and enter your own provider details (OpenAI-compatible including SAP AI Core proxies, Azure OpenAI or Anthropic), CoreScope sends **only what you explicitly submit** – your question and the code snippet you are asking about, together with CoreScope's own findings on that snippet – **directly to that provider**, under that provider's terms. CoreScope never sends SAP table data to an AI provider. Before the first request in a session it asks for your consent and shows the endpoint. Since version 1.0.3 a local **privacy check** looks for passwords, API keys, IBANs, email addresses and personnel numbers in what you are about to send (to the AI Plugin, a coding agent or an email draft) and offers to mask them first; the check runs in your browser and stores nothing. Your API key is stored only in your browser.
 
 ## Browser permissions
 - `storage` – your settings.

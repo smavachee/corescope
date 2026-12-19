@@ -1,5 +1,83 @@
 # CoreScope – Changelog
 
+## v1.0.3 – 2026-12
+
+Fixes for the five known 1.0.2 issues, the SQL score fix, Inventory in Code Check and a calmer, cleaner look. Same 12 menu entries, still read-only.
+
+### Final release – review follow-ups (agreed in the 1.0.3 review and gap analysis)
+Read-only as before, no new browser permissions, still 12 menu entries.
+
+**Open in SAP, simpler and in one tab**
+- **Open in SAP opens the object itself** (SE38 / SE24 / SE37 display) and **copies the line** to the clipboard: in SAP press Ctrl+F, paste, Enter. Code Search (CODE_SCANNER) is no longer used, so there is no package lookup and no empty hit list. A saved "Code Search" setting is read as "open the object".
+- **One SAP tab**: every link into SAP (Open in SAP, monitors, X-ray, tables) reuses the same browser tab instead of opening a new one each time. Ctrl / middle click still opens a new tab.
+- **Tables and function modules on the line**: Show line offers up to 3 buttons such as "BKPF ↗" that open the table in SE11 or the function module in SE37; double-click a selected name in the source does the same. X-ray lists SE11 and SE16N for tables read and SE37 for function modules.
+- **Eclipse ADT** stays in Other ways, marked "not yet validated".
+
+**Security and privacy**
+- **Security rules X04–X10** in Code Check (category Security): possible SQL injection in a dynamic WHERE (X04, error), function module that changes data without AUTHORITY-CHECK (X05), OPEN DATASET with a variable path and no file name check (X06), hard-coded SY-UNAME check (X07), CALL TRANSACTION without authority check (X08), GENERATE SUBROUTINE POOL / INSERT REPORT (X09, error), CLIENT SPECIFIED / USING CLIENT (X10).
+- **Security verdict in the quality gate**: a 7th gate row, "Security findings (errors and warnings)", default at most 0 (Settings → Quality gate). Scoring change, approved: objects with a security warning now get "Needs rework".
+- **Privacy check before anything leaves the browser** (Ask CoreScope / AI, email drafts, coding-agent handoff): passwords and secrets in literals, API keys and tokens, IBANs (checked), email addresses and personnel numbers. A dialog appears only when something is found: Mask and continue, Continue as is, or Cancel.
+
+**Clean core and inventory**
+- **CDS check** in Inventory, as a separate group (ABAP counts and scores do not change): CDS views and behavior definitions get a clean core level and findings – old DEFINE VIEW with sqlViewName, access control off or missing, SAP tables read directly, unreleased SAP views, behavior definitions without strict mode or authorization master. CDS CSV.
+- **SEGW project scan (Beta)**: enter an OData V2 project; its DPC / MPC classes are checked, each with its own scores, plus two Gateway checks ($filter not pushed down, $count that reads all rows). Beta: classes are found by SEGW's naming rule.
+- **Suggested keep / retire** column when usage data is loaded, with "Accept suggested keep / retire" (your own tags are never changed).
+- **Executive PDF**: a one-page inventory summary for managers (print or save as PDF).
+- **Released APIs card** collapses to a one-line summary after the first view.
+
+**Before you release (Transport mode)**
+- **Overwrite and overtake warning**: the same objects in other open requests, or in requests released after this one (E070 / E071, read in chunks through the load guard).
+- **Risk rank H / M / L** per object with the reasons that set it, and a **test scope** per object (what to test in QAS), with a CSV.
+- **Agent output check** for code written by a coding agent: referenced Z objects exist, released APIs only, authority check where data changes, no errors, and nothing new introduced.
+
+**Version Compare and Documentation**
+- **Compare a transport or a whole package** between two systems (batches of 20, 3 reads at a time): changed first, then missing, not readable and identical, with a CSV and a Diff link per object.
+- **Logic changes only** (off by default): comments, blank lines, indentation and keyword case are ignored.
+- **Documentation**: a section for outbound calls (HTTP / REST clients and RFC destinations), and an optional "Used by" section (off by default; one where-used read).
+
+**Look and fit**
+- Softer dark mode (lighter background, calmer header), tighter spacing for 14-inch laptops (1366 × 768 and 1440 × 900), and an Overview tile "New in 1.0.3" that lists these additions.
+
+### Fixed
+- **Show line › Open in SAP landed on an empty "ABAP Search" list ("No Data").** Fixed for good in the final release: Open in SAP no longer uses Code Search; it opens the object in display and copies the line for Ctrl+F (see above).
+- **Other ways** next to Open in SAP on a real system: Eclipse ADT at the exact line (not yet validated on a live system) – without changing the Settings default.
+- **Data Preview HTTP 400** (`"DE" is not allowed here`, `text literal … longer than 255 characters`) in Interface Monitor (IDoc errors, EDIDC) and Batch Jobs: every Data Preview statement is now sent as lines of at most 255 characters, broken only between words and never inside a quoted literal or comment.
+- **Batch Jobs**: job names are read 25 per statement (was 100), so statements stay short.
+
+### Changed
+- **qRFC and tRFC monitors** read only queues matching X\*, Y\*, Z\* by default, filtered in SAP (QNAME LIKE). tRFC uses the same patterns on destination or function module. Patterns in Settings → Monitoring; an "All queues" switch on both screens and in Settings.
+- **Search and status chips** on the IDoc, qRFC, tRFC and proxy lists; the last search and filter are kept per screen. Reports and CSVs use the filtered list.
+- **Email drafts**: "Attach CSV for the mail app" switch, off by default (default in Settings → Email recipients), so "Open in mail app" no longer downloads a CSV every time. The Outlook draft (.eml) keeps the CSV inside the message.
+- **SQL score** (scoring change, on purpose): the object score is the lower of the average and the worst statement, and at most 69 when any statement has an error (Q01 SELECT in a loop, Q05 / Q06 full scan on a large table, Q17 unbounded read). SQL & Performance and the Code Check headline name the statement and line that set it. Objects with one serious statement now score 69 instead of their average (for example 98 → 69) and fail the default quality gate of 70.
+- **Package mode is now Inventory** (Code Check: Object · Inventory · Transport). One package scans and exports exactly as before. New: name range or namespace, "all objects" with the object count and scan time first, batches with Pause / Resume, clean core level and score and SQL score per object, an A–D object count bar (SAP clean core level labels), worst-first sorting, keep / retire tags, clean core usages CSV, Excel workbook, and dated **snapshots** (saved by you, up to 12 per system, exportable) with **Compare with a snapshot** (new, retired, changed, level moved) and a "last snapshot 30+ days ago" hint. No trend chart.
+- **Transport pre-check**: the same clean core and SQL card (headline, A–D bar, CSV) and the objects worst first.
+- **Declutter**: tool banners shrink to one line after the first visit ("What is this?" opens them); Code Check keeps Export and Send for rework as buttons and moves Copy for coding agent, Before / after bundle, ATC results and Unit test starter into **More**; the fix tier filter sits next to the category chips; Program X-ray folds zero counts into one muted line; the first 3 findings show their rewrite, the rest are collapsed with Expand all.
+- **Overview**: "At a glance" tiles (connection, interfaces, inventory snapshot, pinned objects) from what the browser already knows – no extra reads in SAP; the connection test collapses when everything is OK.
+- **Look**: light banners instead of dark navy, KPI tiles and finding cards with colour accents instead of full fills, more whitespace, a softer dark mode.
+- **Load guard**: at most 3 requests to one SAP system at a time, for every screen.
+
+### Added – released APIs, internal APIs and released CDS (information only)
+- **Released APIs card** in Code Check › Clean core: every SAP object the code uses (tables, CDS views, function modules, classes, interfaces, BAdIs) with its release state – released API, classic API, deprecated, internal / not released, database table – and a proposal for each internal API (SAP's successor where known).
+- **Released CDS check**: how many SAP data reads use released CDS views and which read database tables directly, each with the released CDS view to use instead.
+- Rated with SAP's released-API list when it is loaded (Settings → Advanced; not listed = not released), otherwise with CoreScope's list, and labelled so. Released API CSV export.
+- Information only: no score, level or quality gate changes.
+
+### Added – review follow-ups
+- **"Why this level?"** under the clean core level: the usage that set it, its line and released successor.
+- **SARIF export (CI)** in Code Check › More: findings as a SARIF 2.1.0 file for GitHub, Azure DevOps, Jenkins or SonarQube (file only).
+- **SQL score notice** (one time, per browser): where the 1.0.3 SQL score rule lowered an object's score, the SQL line says what changed and the score it had before.
+- **Partial results, never silent**: Inventory names the objects whose source could not be read and SAP's answer (for example a missing S_DEVELOP authorization) instead of a muted one-liner.
+- **Browser-wide load guard**: the limit of 3 requests to one SAP system now holds across all CoreScope tabs and the side panel together (each page keeps its own limit too).
+- **Filter on** chip on the monitor lists when a search or status filter is active, also when it was kept from the last visit.
+- **A–D bar** shows the level letter on every segment; labels and small text are at least 12 px.
+
+### Added – SAP direct navigation (one framework for every SAP link)
+- **One place for every link into S/4HANA** (`src/lib/nav.js`): objects, source lines, IDocs, queues, tRFC, jobs, dumps, tables and documents. All 21 existing SAP links (WE02, BD87, WE05, SMQ1/SMQ2, SM58/SM59, SXMB_MONI, SRT_MONI, SWI2_DIAG, SWPR, SLG1, ST22, SU53, SU24, SE16N, SE18/SMOD/SE80, X-ray Web GUI, transaction start) now use it, with the same labels and the same SAP GUI for HTML addresses as before.
+- **Show line › Open in SAP**: a button next to Copy and Download in every Show line dialog (Code Check, Clean core, SQL & Performance, X-ray, Explain, profiler). (Final release: opens the object and copies the line – see above. The first 1.0.3 build used SAP GUI Code Search.) Settings → Advanced → "Show line › Open in SAP" switches to "Eclipse ADT – exact line" (`adt://SID/…#start=line,0`). Hidden for pasted code and snippets; in the demo system it explains the route instead of opening SAP.
+- **Batch Jobs**: SM37 button on the job detail with the job name filled in. **Where's my document?**: VA03, VL03N and VF03 open with the document number filled in.
+- **X-ray › Web GUI** opens classes in SE24 and function modules in SE37 (programs stay in SE38).
+- No extra requests to SAP: links are built from what CoreScope already read.
+
 ## v1.0.2 – 2026-12
 
 A simpler CoreScope: **4 pillars and 12 menu entries** instead of 5 pillars and 22 entries, with no loss of real capability. Every merged tool lives on as a tab, button or mode of the entry that now holds it. Old links (`#dump`, `#scripts`, `#wricef`, `#assist` …) still open the right place.
@@ -56,9 +134,6 @@ A simpler CoreScope: **4 pillars and 12 menu entries** instead of 5 pillars and 
 - Unused-code check now also covers global variables, and rewrites apply inside chained declarations (DATA: a, b …).
 - Saving a setting before the settings were loaded no longer fails.
 - Tab labels with mixed-case words keep their spelling ("qRFC queues", "tRFC calls" instead of "QRFC" / "TRFC").
-
-### Documentation
-- New screenshots throughout README and the configuration guide, taken on the built-in sample data (fictitious S4D system). New: overview, S/4HANA readiness, Ask CoreScope, transport pre-check, approval email, Explain and Library; setup shots for role profile, guardrails, email recipients and quality gate.
 
 ### Review changes
 - **Ask CoreScope is a tab:** the last tab of Code Check, after Hotspots – ask once the scores are reviewed. Answers use the full width – tables across, current and corrected code side by side – instead of a narrow side panel. No typing needed: nine one-click prompts sit in one row (What should I fix first?, Why is this slow?, Fix & correct, Explain, S/4HANA ready?, SQL, Clean core, Security, Unit test) with the AI Plugin switch at the end; the first is answered as soon as the tab opens, and the last answer is kept when you switch tabs. The highlighted header button, the Overview tile and a Program X-ray button open the tab for the object on screen.
