@@ -1,5 +1,30 @@
 # CoreScope – Changelog
 
+## v1.0.4 – 2026-12
+
+Built on 1.0.3 from customer feedback. Same 12 menu entries, still read-only, no new browser permissions, no scoring change.
+
+**New**
+- **Dynamic calls** (X-ray, Documentation, release risk): calls whose target is a variable are listed with their line and the values the code assigns. The where-used list does not show them. `SUBMIT lv_prog` is no longer listed as a program named LV_PROG.
+- **Cutover list** (Code Check → Transport): paste several requests, up to 50, and get one table, worst first. Each verdict is the one from the request's own pre-check; click a request to open it. The number of requests and objects is shown before anything is read. Stop / Resume and CSV.
+- **Check code from files** (Code Check and Inventory): choose or drop source files or an abapGit ZIP. Same rules and scores as from the system, no SAP read. Parts that need a system are switched off and say so.
+- **OData and $batch errors** (Explain): paste the response from the browser. The failed requests come first, each with cause, fix and the place to look.
+- **Community link** beside each SAP Note link: searches SAP Community for the same note number. Marked as community content, not official SAP guidance.
+
+**Fixed**
+- **SEGW project scan**: finds all four classes (DPC, DPC_EXT, MPC, MPC_EXT) when the project name ends in _SRV, when many classes match and when classes were renamed. A class that is really missing is reported with the names that were searched. The Beta label is gone.
+- An include that two checks need at the same moment is read from SAP only once.
+- The subject of a rework email names security findings as such. It called them readiness findings before.
+
+**Clearer**
+- **SQL score**: Code Check now says that its score is rated from the code alone, and that SQL & Performance also reads table keys and indexes, so its score can be lower. Both scores are unchanged.
+- **Code Check and Transport**: slimmer header, one-line tiles and folded details, so findings start higher on a 14-inch laptop. In Transport the tiles jump to their findings.
+- **Softer dark mode** and a calmer header, more compact cards on small screens, menu labels no longer cut off.
+- **"Assisted fix"** replaces the label "AI · high conf.". These findings come from rules; the label describes the kind of fix. The tiers and the numbers are the same.
+- **One-line banner on every tool** from the first visit; "What is this?" opens the text. The whole menu now fits on a 1366 × 768 screen.
+- The "Changed in 1.0.3" notice appears only after an update from a version before 1.0.3.
+- Correct singular and plural everywhere ("1 error", "20 findings").
+
 ## v1.0.3 – 2026-12
 
 Fixes for the five known 1.0.2 issues, the SQL score fix, Inventory in Code Check and a calmer, cleaner look. Same 12 menu entries, still read-only.

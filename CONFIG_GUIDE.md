@@ -1,4 +1,4 @@
-# CoreScope v1.0.3 – Configuration Guide
+# CoreScope v1.0.4 – Configuration Guide
 
 One-time setup, about 10 minutes. Steps 1–5 are for everyone; steps 6–10 tune CoreScope for your team. After that, every tool is self-explanatory.
 
@@ -121,7 +121,7 @@ The file holds no system data and no credentials.
 
 ## Step 10 – Released-API data and usage data (optional, new in v1.0.2)
 1. Settings → **Advanced** → **Released-API data (SAP)**: pick your release (PCE files for S/4HANA on-premise / private cloud) and click **Download from SAP's repository**, or **Import file…** if you downloaded it yourself. Clean core and the Z transaction map then show SAP's release state and successors.
-2. For usage-based scoping in **Code Check → Package**, click **Read from system** (SUSG / SCMON tables) or export usage data in transaction SUSG and use **Import CSV**.
+2. For usage-based scoping in **Code Check → Inventory**, click **Read from system** (SUSG / SCMON tables) or export usage data in transaction SUSG and use **Import CSV**.
 
 ## Step 11 – Email recipients and quality gate (optional, new in v1.0.2)
 1. Settings → **Email recipients**: enter the address of each team (several addresses separated by `;`), an optional Cc (for example the architect) and which draft the team is the default for – ticket replies, interface failures, batch job failures or rework requests. Click **Save settings**.
@@ -137,7 +137,7 @@ The file holds no system data and no credentials.
 1. Settings → **Advanced** → **Show line › Open in SAP**: **SAP GUI – open the object, line copied for Ctrl+F** (default) or **Eclipse ADT – exact line** (not yet validated on a live system). With SAP GUI, Open in SAP opens the object in SE38 / SE24 / SE37 display in one reused SAP tab; press Ctrl+F, paste and Enter to land on the line. If your browser blocks clipboard access, allow it for CoreScope.
 2. The **privacy check** needs no setup. Before code or text goes to the AI Plugin, a coding agent or an email draft, CoreScope looks for passwords, API keys, IBANs, email addresses and personnel numbers. Only when it finds one does a dialog appear: **Mask and continue**, **Continue as is** or **Cancel**.
 
-## Checks to run once per landscape (v1.0.3)
+## Checks to run once per landscape (v1.0.4)
 | Feature | Needs | If it fails |
 |---|---|---|
 | Transport pre-check | Data Preview on E070, E07T, E071 | Check single objects in Object mode |
@@ -148,7 +148,8 @@ The file holds no system data and no credentials.
 | Release risk (overwrite / overtake) | Data Preview on E070 and E071 for other requests | The transport pre-check itself still runs |
 | Agent output check | Data Preview on TADIR | The other four checks still run |
 | Documentation › Used by | Where-used index readable | Leave Used by off |
-| SEGW project scan (Beta) | Classes named ZCL_<project>_DPC_EXT … | Check the classes in Object mode |
+| Cutover list | Data Preview on E070, E07T, E071 | Check the requests one by one, or check exported files |
+| SEGW project scan | Data Preview on TADIR; for renamed classes also /IWBEP/I_SBD_GA | Check the classes in Object mode |
 | Open in SAP › table link | SE11 opens with the table filled in | Type the table name in SE11 |
 
 ## About, principles and terms

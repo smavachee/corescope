@@ -9,6 +9,8 @@ _Effective: on publication in the Chrome Web Store · Applies to the CoreScope C
 - **Data shown to you** – ABAP source code, repository and dictionary information, and technical header and status records (for example IDoc status, queue entries, job runs) that you open in CoreScope.
 - **Clipboard** – read only when you click "Check clipboard", or "Explain" with an empty box, to analyse code or a dump you copied. Written only when you click a copy button or Open in SAP (the source line, so you can find it in SAP with Ctrl+F).
 - **Browser tabs** – Open in SAP and the other SAP links open your SAP system in one browser tab and reuse it. CoreScope remembers only that tab's number for the browser session; it does not read your other tabs.
+- **Files you choose or drop** – source files or an abapGit ZIP are read in your browser only. Nothing is uploaded.
+- **SAP Community link** – opens a search on community.sap.com in a new tab, only when you click it. The address contains the SAP Note number and the short name of the simplification item (for example MATNR40), never an object name or code.
 - **SAP's released-API list (optional)** – only if you click "Download from SAP's repository" in Settings: one GET request to `raw.githubusercontent.com` for a public file. No information about you or your systems is sent.
 
 ## Where data is stored
